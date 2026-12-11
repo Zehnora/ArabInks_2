@@ -1,0 +1,184 @@
+/* Arab Inks — Three-Theme Architectural Design Tokens */
+
+:root,
+html[data-theme='light-1'] {
+  color-scheme: light;
+
+  --color-canvas: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-surface-subtle: rgba(176, 208, 211, 0.16);
+
+  --color-cool: #b0d0d3;
+  --color-cool-ink: #000000;
+  --color-cool-soft: rgba(176, 208, 211, 0.28);
+
+  --color-rose-tint: #ffcad4;
+  --color-rose-tint-ink: #000000;
+  --color-rose-soft: rgba(255, 202, 212, 0.35);
+
+  --color-accent: #c08497;
+  --color-accent-hover: #af7185;
+  --color-accent-ink: #000000;
+
+  --color-contrast: #3d3a4b;
+  --color-contrast-ink: #ffffff;
+  --color-contrast-muted: rgba(255, 255, 255, 0.8);
+
+  --color-ink: #000000;
+  --color-ink-muted: #3d3a4b;
+
+  --color-border: rgba(61, 58, 75, 0.18);
+  --color-border-strong: rgba(61, 58, 75, 0.62);
+  --color-focus: #3d3a4b;
+
+  --color-status-ok-bg: rgba(176, 208, 211, 0.38);
+  --color-status-ok-ink: #000000;
+  --color-status-warn-bg: #ffcad4;
+  --color-status-warn-ink: #000000;
+  --color-error: #9f1239;
+
+  --scrollbar-track: #f7f5f7;
+  --scrollbar-thumb: rgba(61, 58, 75, 0.45);
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-canvas: #0e0d12;
+  --color-surface: #1a1824;
+  --color-surface-elevated: #1a1824;
+  --color-surface-subtle: #14121c;
+
+  --color-cool: #b0d0d3;
+  --color-cool-ink: #0e0d12;
+  --color-cool-soft: rgba(176, 208, 211, 0.14);
+
+  --color-rose-tint: #ffcad4;
+  --color-rose-tint-ink: #0e0d12;
+  --color-rose-soft: rgba(192, 132, 151, 0.22);
+
+  --color-accent: #ffcad4;
+  --color-accent-hover: #ffb4c2;
+  --color-accent-ink: #0e0d12;
+
+  --color-contrast: #1a1824;
+  --color-contrast-ink: #f8f8fa;
+  --color-contrast-muted: #b5b2c2;
+
+  --color-ink: #f8f8fa;
+  --color-ink-muted: #b5b2c2;
+
+  --color-border: #3d3a4b;
+  --color-border-strong: #6e6a82;
+  --color-focus: #ffcad4;
+
+  --color-status-ok-bg: rgba(176, 208, 211, 0.16);
+  --color-status-ok-ink: #b0d0d3;
+  --color-status-warn-bg: rgba(192, 132, 151, 0.24);
+  --color-status-warn-ink: #ffcad4;
+  --color-error: #fda4af;
+
+  --scrollbar-track: #14121c;
+  --scrollbar-thumb: #4b475c;
+}
+
+html[data-theme='light-2'] {
+  color-scheme: light;
+
+  --color-canvas: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-surface-subtle: #f1f3f5;
+
+  --color-cool: #f1f3f5;
+  --color-cool-ink: #111827;
+  --color-cool-soft: #f1f3f5;
+
+  --color-rose-tint: #e6eef4;
+  --color-rose-tint-ink: #183b56;
+  --color-rose-soft: #e6eef4;
+
+  --color-accent: #183b56;
+  --color-accent-hover: #122d42;
+  --color-accent-ink: #ffffff;
+
+  --color-contrast: #111827;
+  --color-contrast-ink: #ffffff;
+  --color-contrast-muted: #d1d5db;
+
+  --color-ink: #111827;
+  --color-ink-muted: #4b5563;
+
+  --color-border: #e5e7eb;
+  --color-border-strong: #6b7280;
+  --color-focus: #183b56;
+
+  --color-status-ok-bg: #e6eef4;
+  --color-status-ok-ink: #183b56;
+  --color-status-warn-bg: #f1f3f5;
+  --color-status-warn-ink: #111827;
+  --color-error: #b91c1c;
+
+  --scrollbar-track: #f1f3f5;
+  --scrollbar-thumb: #9ca3af;
+}
+
+html {
+  --font-latin: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-latin);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  accent-color: var(--color-accent);
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[lang='ar'],
+html[dir='rtl'] {
+  font-family: var(--font-arabic);
+}
+
+/* Negative tracking strictly for Latin headings; Arabic glyphs require natural kerning */
+html[dir='ltr'] h1,
+html[dir='ltr'] h2,
+html[dir='ltr'] h3,
+html[dir='ltr'] .heading-tight {
+  letter-spacing: -0.025em;
+}
+
+html[dir='rtl'] h1,
+html[dir='rtl'] h2,
+html[dir='rtl'] h3,
+html[dir='rtl'] .heading-tight {
+  letter-spacing: 0;
+}
+
+/* Native <dialog> accessibility & scroll containment */
+@layer base {
+  dialog:modal {
+    overscroll-behavior: contain;
+    max-inline-size: none;
+    max-block-size: none;
+    color: var(--color-ink);
+  }
+
+  dialog::backdrop {
+    background: rgba(14, 13, 18, 0.52);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

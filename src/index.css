@@ -1,0 +1,108 @@
+@import "tailwindcss";
+@import "./styles/themes.css";
+
+@theme inline {
+  --color-canvas: var(--color-canvas);
+  --color-surface: var(--color-surface);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-surface-subtle: var(--color-surface-subtle);
+  --color-cool: var(--color-cool);
+  --color-cool-ink: var(--color-cool-ink);
+  --color-cool-soft: var(--color-cool-soft);
+  --color-rose-tint: var(--color-rose-tint);
+  --color-rose-tint-ink: var(--color-rose-tint-ink);
+  --color-rose-soft: var(--color-rose-soft);
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-ink: var(--color-accent-ink);
+  --color-contrast: var(--color-contrast);
+  --color-contrast-ink: var(--color-contrast-ink);
+  --color-contrast-muted: var(--color-contrast-muted);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-hairline: var(--color-border);
+  --color-hairline-strong: var(--color-border-strong);
+  --color-focus: var(--color-focus);
+  --color-status-ok-bg: var(--color-status-ok-bg);
+  --color-status-ok-ink: var(--color-status-ok-ink);
+  --color-status-warn-bg: var(--color-status-warn-bg);
+  --color-status-warn-ink: var(--color-status-warn-ink);
+  --color-error: var(--color-error);
+}
+
+@layer base {
+  body {
+    margin: 0;
+    min-block-size: 100svh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    line-height: 1.55;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Crisp slide-over animations for <dialog> drawers */
+@keyframes drawer-slide-end {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawer-slide-start {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+html[dir='ltr'] dialog[data-drawer='end'][open] {
+  animation: drawer-slide-end 180ms ease-out;
+}
+
+html[dir='rtl'] dialog[data-drawer='end'][open] {
+  animation: drawer-slide-start 180ms ease-out;
+}
+
+html[dir='ltr'] dialog[data-drawer='start'][open] {
+  animation: drawer-slide-start 180ms ease-out;
+}
+
+html[dir='rtl'] dialog[data-drawer='start'][open] {
+  animation: drawer-slide-end 180ms ease-out;
+}

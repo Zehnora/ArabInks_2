@@ -1,0 +1,71 @@
+/**
+ * Sample Order History for Utility Sidebar & B2B/B2C Order Tracking Demo
+ */
+export const MOCK_ORDERS = [
+  {
+    id: 9001,
+    reference_id: 'AI-2026-4108',
+    created_at: '2026-12-03',
+    status: 'delivered',
+    buyer_name: 'Al-Noor Engineering Consultancy',
+    city: 'Riyadh',
+    payment_method: 'corporate_po',
+    subtotal_sar: 2497,
+    shipping_sar: 0,
+    vat_sar: 374.55,
+    total_sar: 2871.55,
+    items: [
+      {
+        sku: 'AI-PR-HP4003',
+        name_en: 'HP LaserJet Pro 4003dn Monochrome Printer',
+        name_ar: 'طابعة HP LaserJet Pro 4003dn ليزر أحادية اللون',
+        variant_en: 'Standard Unit',
+        variant_ar: 'الوحدة القياسية',
+        qty: 1,
+        unit_price_sar: 1349,
+      },
+      {
+        sku: 'AI-TN-HP151A',
+        name_en: 'HP 151A Black LaserJet Toner Cartridge',
+        name_ar: 'خرطوشة حبر ليزر HP 151A أسود',
+        variant_en: 'Original HP OEM',
+        variant_ar: 'أصلي من HP',
+        qty: 2,
+        unit_price_sar: 425,
+      },
+      {
+        sku: 'AI-ST-DAA4',
+        name_en: 'Double A 80gsm Premium A4 Copy Paper (5-Ream Box)',
+        name_ar: 'ورق طباعة Double A مقاس A4 وزن 80 جم (كرتون 5 رزمات)',
+        variant_en: '1 Carton (5 Reams / 2,500 Sheets)',
+        variant_ar: 'كرتون واحد (5 رزمات)',
+        qty: 3,
+        unit_price_sar: 99.33,
+      },
+    ],
+  },
+  {
+    id: 9002,
+    reference_id: 'AI-2026-4185',
+    created_at: '2026-12-09',
+    status: 'in_transit',
+    buyer_name: 'Tariq Al-Mansoor',
+    city: 'Jeddah',
+    payment_method: 'mada_card',
+    subtotal_sar: 1490,
+    shipping_sar: 0,
+    vat_sar: 223.5,
+    total_sar: 1713.5,
+    items: [
+      {
+        sku: 'AI-RF-LNT490',
+        name_en: 'Lenovo ThinkPad T490 14" (Certified Refurbished)',
+        name_ar: 'حاسوب Lenovo ThinkPad T490 (مجدد ومعتمد)',
+        variant_en: '16GB / 512GB — Grade A Refurbished',
+        variant_ar: '16GB / 512GB — مجدد فئة A',
+        qty: 1,
+        unit_price_sar: 1490,
+      },
+    ],
+  },
+];
